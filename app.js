@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   // Public Google OAuth Client ID only. Never put TOKEN_SECRET or Adzuna keys in this file.
-  const GOOGLE_CLIENT_ID = "PASTE_YOUR_GOOGLE_CLIENT_ID_HERE";
+  const GOOGLE_CLIENT_ID = "const GOOGLE_CLIENT_ID = "166818538446-p3bkblj4fvolo92pj4afhdld2q8jdamc.apps.googleusercontent.com";
   const API_BASE = "https://ramanan-ai-job-search-v23.ramanank333.workers.dev";
   const STORAGE_KEY = "ramanan_ai_jobs_v23";
   const SESSION_KEY = "ramanan_ai_session_v23";
