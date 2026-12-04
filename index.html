@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090817">
+  <title>Ramanan AI – Career Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261203-v23">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">R</span><span><strong>Ramanan AI</strong><small>Career Assistant</small></span></a>
+    <div class="top-actions">
+      <span id="connectionStatus" class="status-pill"><i></i> Not signed in</span>
+      <button id="signOutBtn" class="button button-quiet hidden" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL CAREER WORKSPACE · VERSION 2.3</div>
+      <h1>Find your next<br><span>finance role.</span></h1>
+      <p class="hero-copy">Search entry-level Accounts Payable, P2P and Finance Operations opportunities, then keep your applications organised.</p>
+      <div class="target-chips"><span>Accounts Payable</span><span>P2P / Invoice Processing</span><span>0–2 years</span><span>₹2.5–3.5 LPA target</span></div>
+    </section>
+
+    <section id="authPanel" class="glass auth-panel">
+      <div class="auth-copy"><div class="section-kicker">SECURE SIGN-IN</div><h2>Sign in to start searching</h2><p>Use the Google account configured for this career workspace. Your session is stored only for this browser session.</p></div>
+      <div id="googleButton" class="google-button-wrap"><span class="muted">Loading Google Sign-In…</span></div>
+      <p id="authMessage" class="message" role="status">Google Sign-In will appear here.</p>
+    </section>
+
+    <section id="workspace" class="hidden">
+      <div class="stats-grid">
+        <article class="glass stat-card"><span>Total saved</span><strong id="statTotal">0</strong></article>
+        <article class="glass stat-card"><span>To review</span><strong id="statReview">0</strong></article>
+        <article class="glass stat-card"><span>Applied</span><strong id="statApplied">0</strong></article>
+        <article class="glass stat-card"><span>Interviews</span><strong id="statInterview">0</strong></article>
+      </div>
+
+      <section class="glass search-panel">
+        <div class="section-heading"><div><div class="section-kicker">DISCOVER OPPORTUNITIES</div><h2>Search jobs</h2></div><span class="source-tag">Adzuna integration</span></div>
+        <div class="filter-grid">
+          <label>Role focus
+            <select id="roleFilter">
+              <option value="">All target roles</option>
+              <option>Accounts Payable</option><option>Procure to Pay</option><option>P2P</option>
+              <option>Invoice Processing</option><option>Finance Operations</option><option>SAP Finance</option>
+            </select>
+          </label>
+          <label>Location
+            <select id="locationFilter">
+              <option value="">All target cities</option><option>Chennai</option><option>Bengaluru</option>
+              <option>Coimbatore</option><option>Puducherry</option>
+            </select>
+          </label>
+          <label>Experience filter
+            <select id="experienceFilter"><option value="all">0–2 years + not specified</option><option value="known">Only explicitly stated 0–2 years</option></select>
+          </label>
+          <label>Salary preference
+            <select id="salaryFilter"><option value="all">₹2.5–3.5 LPA target (show unknown)</option><option value="250000">At least ₹2.5 LPA (where comparable)</option><option value="300000">At least ₹3 LPA (where comparable)</option><option value="350000">At least ₹3.5 LPA (where comparable)</option></select>
+          </label>
+        </div>
+        <div class="search-actions"><button id="searchBtn" class="button button-primary" type="button">Search matching jobs <span>↗</span></button><span id="searchMessage" class="message" role="status">Sign in to enable job search.</span></div>
+        <p class="fine-print">Salary and experience details are not always supplied by job boards. Unknown details are labelled for verification, not treated as confirmed matches.</p>
+      </section>
+
+      <section class="results-section">
+        <div class="section-heading results-heading"><div><div class="section-kicker">MATCHED VACANCIES</div><h2>Search results <span id="resultCount" class="count-badge">0</span></h2></div><button id="exportBtn" class="button button-quiet" type="button">Export tracker ↓</button></div>
+        <div id="jobs" class="job-list"><div class="empty-state"><div class="empty-icon">⌕</div><h3>Your next opportunity starts here</h3><p>Run a search to see relevant vacancies from the connected job source.</p></div></div>
+      </section>
+
+      <section class="glass tracker-panel">
+        <div class="section-heading"><div><div class="section-kicker">YOUR PROGRESS</div><h2>Application tracker</h2></div><button id="addJobBtn" class="button button-secondary" type="button">＋ Add manually</button></div>
+        <div id="trackerList" class="tracker-list"><p class="muted">No jobs saved yet.</p></div>
+      </section>
+      <section class="discovery-links">
+        <div class="section-kicker">MORE PLACES TO SEARCH</div>
+        <div class="link-grid">
+          <a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/">LinkedIn Jobs ↗</a>
+          <a target="_blank" rel="noopener" href="https://www.naukri.com/">Naukri ↗</a>
+          <a target="_blank" rel="noopener" href="https://in.indeed.com/">Indeed ↗</a>
+          <a target="_blank" rel="noopener" href="https://www.foundit.in/">Foundit ↗</a>
+          <a target="_blank" rel="noopener" href="https://www.glassdoor.co.in/Job/index.htm">Glassdoor ↗</a>
+        </div>
+        <p class="fine-print">These are direct platform links, not live integrations. This app does not automatically apply for jobs.</p>
+      </section>
+    </section>
+    <footer>Built for a focused finance career search <span>·</span> Your tracker stays in this browser</footer>
+  </main>
+
+  <dialog id="jobDialog" class="job-dialog">
+    <form id="jobForm" method="dialog">
+      <div class="section-heading"><div><div class="section-kicker">TRACK A VACANCY</div><h2>Add a job</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Company<input id="manualCompany" required maxlength="120"></label>
+      <label>Job title<input id="manualTitle" required maxlength="160"></label>
+      <label>Location<input id="manualLocation" maxlength="120"></label>
+      <label>Salary<input id="manualSalary" maxlength="80" placeholder="e.g. ₹3 LPA / Not disclosed"></label>
+      <label>Job link<input id="manualUrl" type="url" placeholder="https://"></label>
+      <label>Status<select id="manualStatus"><option>To review</option><option>Interested</option><option>Applied</option><option>Under review</option><option>Interview</option><option>Rejected</option><option>Offer</option></select></label>
+      <label>Notes<textarea id="manualNotes" rows="3"></textarea></label>
+      <div class="dialog-actions"><button class="button button-quiet" value="cancel">Cancel</button><button id="saveManualBtn" class="button button-primary" value="default">Save job</button></div>
+    </form>
+  </dialog>
+  <script src="app.js?v=20261203-v23"></script>
+</body>
+</html>
